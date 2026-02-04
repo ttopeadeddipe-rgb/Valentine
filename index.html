@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zoe 💖 Be My Valentine</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      width: 100%;
+      max-width: 380px;
+      padding: 30px 20px 40px;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+      position: relative;
+    }
+
+    h1 {
+      color: #e63946;
+      font-size: 26px;
+      margin-bottom: 20px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    button {
+      padding: 16px;
+      font-size: 18px;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      width: 100%;
+      touch-action: manipulation;
+    }
+
+    #yesBtn {
+      background-color: #ff4d6d;
+      color: white;
+      font-weight: bold;
+    }
+
+    #noBtn {
+      background-color: #adb5bd;
+      color: white;
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      width: calc(100% - 40px);
+    }
+
+    .celebration {
+      display: none;
+      text-align: center;
+      color: #e63946;
+      padding: 10px;
+    }
+
+    .celebration h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .celebration p {
+      font-size: 18px;
+      margin: 8px 0;
+    }
+
+    .final-message {
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 14px;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 26px;
+      animation: floatUp 4s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="questionCard">
+    <h1>Zoe 💕<br>Will you be my Valentine?</h1>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes 💖</button>
+    </div>
+
+    <button id="noBtn">No 🙃</button>
+  </div>
+
+  <div class="celebration" id="celebration">
+    <h1>YAY, ZOE!!! 🎉💖</h1>
+    <p>I knew it 😘 Happy Valentine’s Day, my love.</p>
+    <p class="final-message">See you on Feb 14 💕</p>
+  </div>
+
+  <!-- Music -->
+  <audio id="loveSong" src="raindance.mp3"></audio>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const questionCard = document.getElementById("questionCard");
+    const celebration = document.getElementById("celebration");
+    const song = document.getElementById("loveSong");
+
+    // Dodge the "No" button
+    noBtn.addEventListener("touchstart", moveButton);
+    noBtn.addEventListener("mouseenter", moveButton);
+
+    function moveButton() {
+      const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+      const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    // Yes → celebration + music
+    yesBtn.addEventListener("click", () => {
+      questionCard.style.display = "none";
+      celebration.style.display = "block";
+
+      song.play().catch(() => {});
+      startHearts();
+    });
+
+    function startHearts() {
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "💖";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.bottom = "-20px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 4000);
+      }, 250);
+    }
+  </script>
+
+</body>
+</html>
